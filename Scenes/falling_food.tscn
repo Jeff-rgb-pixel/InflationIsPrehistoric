@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bxen88jwvr06u"]
+
+[ext_resource type="Script" uid="uid://bxff2ml2qcsyg" path="res://Scripts/falling_food.gd" id="1_pbi33"]
+[ext_resource type="Texture2D" uid="uid://bh4jo5he6xjga" path="res://Assests/Foods/Apple.png" id="2_cwe70"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cwe70"]
+
+[node name="FallingFood" type="Node2D" unique_id=1356348537]
+z_index = 2
+position = Vector2(0, 1)
+script = ExtResource("1_pbi33")
+
+[node name="Food" type="Sprite2D" parent="." unique_id=1023232640]
+texture_filter = 1
+position = Vector2(0, -0.99999994)
+scale = Vector2(5, 5)
+texture = ExtResource("2_cwe70")
+
+[node name="FallingFood" type="Area2D" parent="." unique_id=1565311878]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FallingFood" unique_id=1116488667]
+shape = SubResource("CircleShape2D_cwe70")

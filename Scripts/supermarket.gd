@@ -46,6 +46,7 @@ func _process(delta: float) -> void:
 		generate_area(last_width,last_width+width,height)
 		last_width = last_width+width
 	if time_left <=0:
+		cleanup()
 		Maintransition.handle_transition("res://Scenes/feed_trex.tscn")
 func generate_area(start_width:int,end_width:int,height:int):
 	#make the floor first
@@ -53,14 +54,18 @@ func generate_area(start_width:int,end_width:int,height:int):
 	print(start_width," : ",end_width)
 	var light = Vector2i(0,0)
 	var dark = Vector2i(1,0)
+	for i in range(0,4):
+		for j in range(start_width,end_width):
+			tile_map.set_cell(0, Vector2i(j, height+i), 0, Vector2(0,1+i))
+			tile_map.set_cell(0, Vector2i(j, -1-i), 0, Vector2(0,4-i))
 	for i in range(height):
 		for j in range(start_width,end_width):
 			var atlas_coords = light if (i + j) % 2 == 0 else dark
 			tile_map.set_cell(0, Vector2i(j, i), 0, atlas_coords)
 			#set bottom panels
-			tile_map.set_cell(0, Vector2i(j, height), 0, Vector2i(0,1))
-			#TODO create the generated 3 rows of shelves TOP/MIDDLE/BOTTOM
-			#at height 0,10,20 spawn the rows of shelves
+			tile_map.set_cell(2, Vector2i(j, height), 0, Vector2i(0,1))
+			
+
 	
 	# Spawn shelves in eligible columns
 	for j in range(start_width, end_width):
@@ -130,6 +135,22 @@ func update_time_display():
 		seconds = 0
 	time_label.text = "%02d:%02d"%[minutes,seconds]
 	
-	
+func cleanup():
+	#clear npcs
+	for npc in current_NPC:
+		if is_instance_valid(npc):
+			npc.queue_free()
+	current_NPC.clear()
+	#clear carts
+	for cart in current_carts:
+		if is_instance_valid(cart):
+			cart.queue_free()
+	current_carts.clear()
+	#shelves
+	for shelf in current_shelves:
+		if is_instance_valid(shelf):
+			shelf.queue_free()
+	current_shelves.clear()
+
 			
 	

@@ -44,7 +44,7 @@ func _physics_process(delta: float) -> void:
 	
 	if velocity.x > 0:
 		animated_sprite_2d.flip_h = false
-	else:
+	elif velocity.x < 0:
 		animated_sprite_2d.flip_h = true
 	move_and_slide()
 	
@@ -69,3 +69,4 @@ func add_food(food:food_item):
 	#Add ability to get the food modifier
 	Global.PLAYER_FOOD += food.FoodAmount
 	print(" ADDED: ",food.Name)
+	ResourceSaver.save(player_stats,"res://resources/BasePlayerStats.tres")

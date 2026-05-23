@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://dsh6r6hdopvuk"]
 
+[ext_resource type="Script" uid="uid://c0g6a7cwslwwf" path="res://Scripts/feed_trex.gd" id="1_ouph2"]
 [ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="1_v4u2j"]
+[ext_resource type="Texture2D" uid="uid://lk4dvpfe1qng" path="res://Assests/UI/Paper_bag.png" id="3_miown"]
+[ext_resource type="Texture2D" uid="uid://bbhdb0fg0sftb" path="res://Assests/UI/Paper_bagFront.png" id="3_ox428"]
 
 [sub_resource type="Gradient" id="Gradient_iwekg"]
 interpolation_mode = 2
@@ -12,9 +15,33 @@ gradient = SubResource("Gradient_iwekg")
 fill_from = Vector2(0.50427353, 1)
 fill_to = Vector2(0.54273504, 0)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_miown"]
+size = Vector2(1091, 330)
+
 [node name="FeedTrex" type="Node2D" unique_id=758417350]
+script = ExtResource("1_ouph2")
+
+[node name="Bag" type="Sprite2D" parent="." unique_id=222813805]
+unique_name_in_owner = true
+z_index = 2
+texture_filter = 1
+position = Vector2(560, 90)
+rotation = -3.1415925
+scale = Vector2(4.125, 4.125)
+texture = ExtResource("3_miown")
+
+[node name="Front" type="Sprite2D" parent="Bag" unique_id=2051331184]
+z_index = 4
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("3_ox428")
+
+[node name="Spawnpoint" type="Marker2D" parent="Bag" unique_id=1164742744]
+position = Vector2(0.7272644, 21.818182)
+rotation = 3.1415925
+scale = Vector2(0.24242423, 0.24242423)
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=703766564]
+layer = -1
 
 [node name="TextureRect" type="TextureRect" parent="Background" unique_id=1294169359]
 anchors_preset = 15
@@ -40,3 +67,14 @@ size_flags_horizontal = 0
 theme_override_fonts/font = ExtResource("1_v4u2j")
 theme_override_font_sizes/font_size = 64
 text = "FEEDING TIME"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1552544945]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1649210860]
+position = Vector2(541, 582)
+shape = SubResource("RectangleShape2D_miown")
+
+[connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

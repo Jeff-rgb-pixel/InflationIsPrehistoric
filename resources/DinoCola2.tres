@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="food_item" format=3 uid="uid://cac76ipyqllde"]
+
+[ext_resource type="Script" uid="uid://55re3y5txln1" path="res://FoodItem.gd" id="1_d0v7l"]
+[ext_resource type="Texture2D" uid="uid://m1n55f744f1t" path="res://Assests/Foods/DinoCola2.png" id="2_ki8n2"]
+
+[resource]
+script = ExtResource("1_d0v7l")
+Name = "DinoCola2"
+texture = ExtResource("2_ki8n2")
+FoodAmount = 2.0
+FoodPrice = 1.25
+metadata/_custom_type_script = "uid://55re3y5txln1"

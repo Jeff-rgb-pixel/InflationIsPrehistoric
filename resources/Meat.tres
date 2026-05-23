@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="food_item" format=3 uid="uid://bvs4jtxp38ra3"]
+
+[ext_resource type="Script" uid="uid://55re3y5txln1" path="res://FoodItem.gd" id="1_cfh2x"]
+[ext_resource type="Texture2D" uid="uid://d4gafdier1do3" path="res://Assests/Foods/Meat.png" id="2_yiqi5"]
+
+[resource]
+script = ExtResource("1_cfh2x")
+Name = "Meat"
+texture = ExtResource("2_yiqi5")
+FoodAmount = 3.0
+FoodPrice = 1.5
+metadata/_custom_type_script = "uid://55re3y5txln1"
