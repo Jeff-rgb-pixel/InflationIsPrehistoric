@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dg3jlnojvqnfv"]
+
+[ext_resource type="Script" uid="uid://cobm7kk3itsqw" path="res://Scripts/npc_veloceraptor.gd" id="1_i7fgf"]
+[ext_resource type="SpriteFrames" uid="uid://6jl7vgw661xw" path="res://resources/SpriteFrames/Veloceraptor.tres" id="1_uge83"]
+
+[node name="NPC_Veloceraptor" type="Node2D" unique_id=661705399]
+script = ExtResource("1_i7fgf")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1773269824]
+texture_filter = 1
+sprite_frames = ExtResource("1_uge83")
+animation = &"IDLE"
+
+[node name="Directions" type="Node2D" parent="." unique_id=1544129547]
+
+[node name="UP" type="RayCast2D" parent="Directions" unique_id=1311373013]
+target_position = Vector2(0, -39)
+
+[node name="DOWN" type="RayCast2D" parent="Directions" unique_id=443412213]
+target_position = Vector2(0, 49)
+
+[node name="RIGHT" type="RayCast2D" parent="Directions" unique_id=2047251344]
+target_position = Vector2(39, 0)
+
+[node name="LEFT" type="RayCast2D" parent="Directions" unique_id=1799444082]
+target_position = Vector2(-43, 0)

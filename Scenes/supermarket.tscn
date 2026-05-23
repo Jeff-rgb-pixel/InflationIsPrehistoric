@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://spfadkjj20b1"]
+
+[ext_resource type="PackedScene" uid="uid://blhhec7e5t3xg" path="res://Scenes/VelociraptorPlayer.tscn" id="1_lhf1g"]
+[ext_resource type="Script" uid="uid://1klsbuqbyp3l" path="res://Scripts/supermarket.gd" id="1_p5xn0"]
+[ext_resource type="Texture2D" uid="uid://c0lafplkt7tkl" path="res://Assests/Grocery floor.png" id="2_ubsb6"]
+[ext_resource type="PackedScene" uid="uid://d2itd4wv40kdt" path="res://Scenes/player_ui.tscn" id="3_vjlop"]
+[ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="4_qig8d"]
+[ext_resource type="Texture2D" uid="uid://dj3ud3owtwvmv" path="res://Assests/GrocerFlooreffects.png" id="5_ch3im"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lhf1g"]
+distance = -960.0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ubsb6"]
+texture = ExtResource("2_ubsb6")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qig8d"]
+texture = ExtResource("5_ch3im")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_p5xn0"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_ubsb6")
+sources/1 = SubResource("TileSetAtlasSource_qig8d")
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p5xn0"]
+
+[node name="Supermarket" type="Node2D" unique_id=1064977084]
+y_sort_enabled = true
+script = ExtResource("1_p5xn0")
+width = 60
+height = 30
+starting_time = 40.0
+
+[node name="Veloceraptor" parent="." unique_id=750932822 instance=ExtResource("1_lhf1g")]
+unique_name_in_owner = true
+position = Vector2(471, 379)
+
+[node name="Camera2D" type="Camera2D" parent="Veloceraptor" unique_id=148823800]
+zoom = Vector2(1.475, 1.475)
+position_smoothing_enabled = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Veloceraptor/Camera2D" unique_id=281116727]
+
+[node name="PlayerUI" parent="Veloceraptor/Camera2D/CanvasLayer" unique_id=1306355799 instance=ExtResource("3_vjlop")]
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 72.00001
+offset_bottom = 68.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="TimeLabel" type="Label" parent="Veloceraptor/Camera2D/CanvasLayer" unique_id=91286855]
+unique_name_in_owner = true
+z_index = 3
+texture_filter = 1
+offset_left = 477.0
+offset_top = 20.0
+offset_right = 572.0
+offset_bottom = 54.0
+scale = Vector2(1.4, 1.4)
+theme_override_colors/font_color = Color(0.87451166, 0.63860387, 0.5234419, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7764706)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 7
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("4_qig8d")
+theme_override_font_sizes/font_size = 32
+text = "TIMER"
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=791602889]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1508605873]
+shape = SubResource("WorldBoundaryShape2D_lhf1g")
+
+[node name="TileMap" type="TileMap" parent="." unique_id=1133062848]
+texture_filter = 2
+tile_set = SubResource("TileSet_p5xn0")
+rendering_quadrant_size = 32
+format = 2
+layer_0/name = "Floor"
+layer_0/z_index = -4
+layer_1/name = "AboveFloor"
+layer_1/z_index = -3
+
+[node name="Ceiling" type="StaticBody2D" parent="." unique_id=1555233378]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ceiling" unique_id=1771699976]
+rotation = -3.1415925
+shape = SubResource("WorldBoundaryShape2D_p5xn0")
+
+[node name="RunTimer" type="Timer" parent="." unique_id=1677029326]

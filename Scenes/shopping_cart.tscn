@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://let7xtdrpx2n"]
+
+[ext_resource type="Script" uid="uid://dfcxw71tj8xr4" path="res://Scripts/shopping_cart.gd" id="1_1ltmp"]
+[ext_resource type="Texture2D" uid="uid://b7x7nqfm5s22h" path="res://Assests/EmptyBasket.png" id="2_21chq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uf5e7"]
+radius = 52.009613
+
+[node name="ShoppingCart" type="Node2D" unique_id=915903227]
+script = ExtResource("1_1ltmp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=226350969]
+texture_filter = 1
+scale = Vector2(0.605, 0.605)
+texture = ExtResource("2_21chq")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=276729324]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1829159835]
+shape = SubResource("CircleShape2D_uf5e7")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

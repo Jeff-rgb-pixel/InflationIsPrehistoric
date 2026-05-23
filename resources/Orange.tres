@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="food_item" format=3 uid="uid://brumv1ip7jfsi"]
+
+[ext_resource type="Script" uid="uid://55re3y5txln1" path="res://FoodItem.gd" id="1_lwmlo"]
+[ext_resource type="Texture2D" uid="uid://bxlarl2tnb54c" path="res://Assests/Foods/Orange.png" id="2_i6bje"]
+
+[resource]
+script = ExtResource("1_lwmlo")
+Name = "Orange"
+texture = ExtResource("2_i6bje")
+FoodAmount = 1.0
+FoodPrice = 0.5
+metadata/_custom_type_script = "uid://55re3y5txln1"

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://spfadkjj20b1"]
+
+[ext_resource type="PackedScene" uid="uid://blhhec7e5t3xg" path="res://Scenes/VelociraptorPlayer.tscn" id="1_lhf1g"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_lhf1g"]
+distance = -649.0
+
+[node name="Supermarket" type="Node2D" unique_id=1064977084]
+
+[node name="CharacterBody2D" parent="." unique_id=750932822 instance=ExtResource("1_lhf1g")]
+position = Vector2(471, 379)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=791602889]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1508605873]
+shape = SubResource("WorldBoundaryShape2D_lhf1g")

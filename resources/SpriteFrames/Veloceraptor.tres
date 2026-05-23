@@ -1,0 +1,46 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://6jl7vgw661xw"]
+
+[ext_resource type="Texture2D" uid="uid://imyxisqvkiwx" path="res://Assests/Velocorapter_Spritesheet/Velocorapter.png" id="1_xk200"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yuocc"]
+atlas = ExtResource("1_xk200")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3lcyd"]
+atlas = ExtResource("1_xk200")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgqs2"]
+atlas = ExtResource("1_xk200")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rd2fi"]
+atlas = ExtResource("1_xk200")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6rxnu"]
+atlas = ExtResource("1_xk200")
+region = Rect2(0, 0, 64, 64)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yuocc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3lcyd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgqs2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rd2fi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6rxnu")
+}],
+"loop": true,
+"name": &"IDLE",
+"speed": 5.0
+}]

@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://blhhec7e5t3xg"]
+
+[ext_resource type="Script" uid="uid://de3umvyuxswke" path="res://Scripts/velociraptor_player.gd" id="1_you8l"]
+[ext_resource type="Resource" uid="uid://6k4e6bbtoomj" path="res://resources/BasePlayerStats.tres" id="2_yuocc"]
+[ext_resource type="SpriteFrames" uid="uid://6jl7vgw661xw" path="res://resources/SpriteFrames/Veloceraptor.tres" id="3_yuocc"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5yxr"]
+size = Vector2(17.525774, 19.587631)
+
+[node name="Valocaraptor" type="CharacterBody2D" unique_id=750932822]
+script = ExtResource("1_you8l")
+player_stats = ExtResource("2_yuocc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1663504550]
+texture_filter = 1
+sprite_frames = ExtResource("3_yuocc")
+animation = &"IDLE"
+frame_progress = 0.7778823
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=518934589]
+position = Vector2(0.9999999, 11.000001)
+scale = Vector2(1.94, 1.94)
+shape = SubResource("RectangleShape2D_r5yxr")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1339697903]
+unique_name_in_owner = true
+target_position = Vector2(0, 54)

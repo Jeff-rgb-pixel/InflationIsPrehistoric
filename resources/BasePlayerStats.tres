@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="VelocorapterStats" format=3 uid="uid://6k4e6bbtoomj"]
+
+[ext_resource type="Script" uid="uid://xgler205yx6n" path="res://playerStats.gd" id="1_squ7o"]
+
+[resource]
+script = ExtResource("1_squ7o")
+SPEED = 400.0
+DASH_MULTIPLIER = 2.5
+DASH_DURATION = 0.2
+MONEY = 10.0
+metadata/_custom_type_script = "uid://xgler205yx6n"

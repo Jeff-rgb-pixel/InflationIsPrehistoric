@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bfj65ijh6qqd"]
+
+[ext_resource type="Script" uid="uid://7aqfqrn7df7p" path="res://Scripts/shelf.gd" id="1_fri88"]
+[ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="2_038er"]
+[ext_resource type="Texture2D" uid="uid://dqj57blqf3iom" path="res://Assests/Shelf1.png" id="2_hcx7o"]
+[ext_resource type="Shader" uid="uid://di2q3nuabhx4t" path="res://Scenes/shelf.gdshader" id="2_tjcsw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_038er"]
+shader = ExtResource("2_tjcsw")
+shader_parameter/shadow_offset = Vector2(9.39, -8)
+shader_parameter/shadow_color = Vector4(0.27, 0.2, 0, 0.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pp4lf"]
+size = Vector2(128, 39)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjcsw"]
+size = Vector2(128, 69)
+
+[node name="Shelf" type="Node2D" unique_id=838163864]
+y_sort_enabled = true
+script = ExtResource("1_fri88")
+
+[node name="PricePanel" type="ColorRect" parent="." unique_id=643052128]
+visible = false
+z_index = 1
+offset_left = -45.0
+offset_top = -42.0
+offset_right = 46.0
+offset_bottom = -16.0
+color = Color(0.070977904, 0.44290462, 0.29752856, 1)
+
+[node name="PriceLabel" type="Label" parent="PricePanel" unique_id=859307238]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_038er")
+text = "AMOUNT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ShelfSprite" type="Sprite2D" parent="." unique_id=863557133]
+unique_name_in_owner = true
+y_sort_enabled = true
+texture_filter = 1
+material = SubResource("ShaderMaterial_038er")
+texture = ExtResource("2_hcx7o")
+offset = Vector2(0, -25.425)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=543902967]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=742977529]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_pp4lf")
+
+[node name="GetPlayer" type="Area2D" parent="." unique_id=387814249]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GetPlayer" unique_id=1102149278]
+position = Vector2(0, 24.5)
+shape = SubResource("RectangleShape2D_tjcsw")
+
+[connection signal="body_entered" from="GetPlayer" to="." method="_on_get_player_body_entered"]

@@ -1,0 +1,192 @@
+[gd_scene format=3 uid="uid://d2itd4wv40kdt"]
+
+[ext_resource type="Script" uid="uid://dflnnqhfp3i7d" path="res://Scripts/player_ui.gd" id="1_dxtgh"]
+[ext_resource type="Texture2D" uid="uid://bciowhu0omv3e" path="res://Assests/Money.png" id="1_ohrjl"]
+[ext_resource type="Texture2D" uid="uid://c6ajgeplyfyy1" path="res://Assests/UI/Panel.png" id="2_vi3dy"]
+[ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="3_qipxh"]
+[ext_resource type="Texture2D" uid="uid://bh4jo5he6xjga" path="res://Assests/Foods/Apple.png" id="4_46yqn"]
+[ext_resource type="Texture2D" uid="uid://d1vbdf7hwb02k" path="res://Assests/Fossils/FossilBase.png" id="6_jbpjp"]
+
+[node name="PlayerUI" type="Control" unique_id=1306355799]
+z_index = 3
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_dxtgh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=233100914]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer" unique_id=237804337]
+custom_minimum_size = Vector2(250, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Control" type="Control" parent="VBoxContainer/GridContainer" unique_id=76641961]
+layout_mode = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="VBoxContainer/GridContainer/Control" unique_id=535764744]
+self_modulate = Color(1, 1, 1, 0.57254905)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = 246.0
+offset_bottom = 142.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+texture = ExtResource("2_vi3dy")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/GridContainer/Control" unique_id=1861434433]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 195.0
+offset_bottom = 136.0
+
+[node name="Money" type="HBoxContainer" parent="VBoxContainer/GridContainer/Control/VBoxContainer" unique_id=1209565599]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Empty" type="Label" parent="VBoxContainer/GridContainer/Control/VBoxContainer/Money" unique_id=1394794230]
+layout_mode = 2
+
+[node name="Money" type="Panel" parent="VBoxContainer/GridContainer/Control/VBoxContainer/Money" unique_id=870337123]
+modulate = Color(2.3133948, 2.3133948, 2.3133948, 1)
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/GridContainer/Control/VBoxContainer/Money/Money" unique_id=354793069]
+texture_filter = 1
+position = Vector2(32.75, 33.75)
+scale = Vector2(2.046875, 2.046875)
+texture = ExtResource("1_ohrjl")
+
+[node name="Amount" type="Label" parent="VBoxContainer/GridContainer/Control/VBoxContainer/Money" unique_id=559407647]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.83216906, 0.61368805, 0.454243, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_qipxh")
+theme_override_font_sizes/font_size = 32
+text = "AMOUNT"
+
+[node name="Food" type="HBoxContainer" parent="VBoxContainer/GridContainer/Control/VBoxContainer" unique_id=1473040378]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Empty" type="Label" parent="VBoxContainer/GridContainer/Control/VBoxContainer/Food" unique_id=1174695750]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/GridContainer/Control/VBoxContainer/Food" unique_id=1429687721]
+modulate = Color(1.4954206, 1.4954206, 1.4954206, 1)
+self_modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="VBoxContainer/GridContainer/Control/VBoxContainer/Food/Panel" unique_id=1861747151]
+texture_filter = 1
+position = Vector2(33, 25.999998)
+scale = Vector2(1.765625, 1.8281249)
+texture = ExtResource("4_46yqn")
+
+[node name="FoodAmount" type="Label" parent="VBoxContainer/GridContainer/Control/VBoxContainer/Food" unique_id=1254237401]
+unique_name_in_owner = true
+texture_filter = 2
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_colors/font_color = Color(0.83216906, 0.61368805, 0.454243, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("3_qipxh")
+theme_override_font_sizes/font_size = 32
+text = "AMOUNT"
+
+[node name="Fossils" type="GridContainer" parent="VBoxContainer" unique_id=842142414]
+layout_mode = 2
+columns = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Fossils" unique_id=2005149876]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+
+[node name="Fossil1" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=111145371]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil1" unique_id=739826441]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil1/Panel" unique_id=180997815]
+texture_filter = 1
+position = Vector2(31, 31)
+texture = ExtResource("6_jbpjp")
+
+[node name="Fossil2" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=564595007]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil2" unique_id=1278983290]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil2/Panel" unique_id=647302972]
+texture_filter = 1
+position = Vector2(31, 31)
+texture = ExtResource("6_jbpjp")
+
+[node name="Fossil3" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=80949153]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil3" unique_id=2103561468]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil3/Panel" unique_id=1301926171]
+texture_filter = 1
+position = Vector2(31, 31)
+texture = ExtResource("6_jbpjp")
+
+[node name="Fossil4" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=1157966935]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil4" unique_id=333487515]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil4/Panel" unique_id=538577300]
+texture_filter = 1
+position = Vector2(31, 31)
+texture = ExtResource("6_jbpjp")
+
+[node name="Fossil5" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=1951742197]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil5" unique_id=408085836]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil5/Panel" unique_id=764386474]
+texture_filter = 1
+position = Vector2(31, 31)
+texture = ExtResource("6_jbpjp")

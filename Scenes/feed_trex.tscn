@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dsh6r6hdopvuk"]
+
+[ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="1_v4u2j"]
+
+[sub_resource type="Gradient" id="Gradient_iwekg"]
+interpolation_mode = 2
+offsets = PackedFloat32Array(0, 0.74277455, 1)
+colors = PackedColorArray(0, 0, 0, 1, 0.60115606, 0.60115606, 0.60115606, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ouph2"]
+gradient = SubResource("Gradient_iwekg")
+fill_from = Vector2(0.50427353, 1)
+fill_to = Vector2(0.54273504, 0)
+
+[node name="FeedTrex" type="Node2D" unique_id=758417350]
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=703766564]
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=1294169359]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_ouph2")
+
+[node name="Label" type="Label" parent="Background" unique_id=2093238093]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -211.5
+offset_top = -33.5
+offset_right = 211.5
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_v4u2j")
+theme_override_font_sizes/font_size = 64
+text = "FEEDING TIME"
