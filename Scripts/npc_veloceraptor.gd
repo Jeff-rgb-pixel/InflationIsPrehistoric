@@ -1,5 +1,9 @@
 extends CharacterBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var money_drop: Sprite2D = $MoneyDrop
+@export var money_held : float
+@onready var blood_particles: GPUParticles2D = $BloodParticles
+
 var SPEED = 100
 enum State {IDLE,WALKING,ATTACKING}
 var movement_direction = ["","LEFT","RIGHT","UP","DOWN"]
@@ -12,6 +16,7 @@ var cooldown = false
 func _ready() -> void:
 	randomize()
 	animated_sprite_2d.modulate = Color(randf(),randf(),randf())
+	money_held = snappedf(randf_range(1,3),0.01)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -65,4 +70,23 @@ func about_to_collide() -> bool:
 				velocity = Vector2(0,0)
 				return false
 	return true
+func die():
+	set_physics_process(false)
+	money_drop.visible = true
+	blood_particles.emitting = true
+	var tween = create_tween()
+	var offset = Vector2(randf_range(-20, 20), randf_range(30, 10))
+	tween.tween_property(money_drop, "position", money_drop.position + offset, 0.2)
+	await tween.finished
+	%MoneyArea.monitoring = true
 	
+	
+	
+func NPC():
+	pass
+
+
+func _on_money_area_body_entered(body: Node2D) -> void:
+	if body.has_method("player"):
+		Global.PLAYER_MONEY+=money_held
+	self.queue_free()

@@ -2,6 +2,14 @@
 
 [ext_resource type="Texture2D" uid="uid://imyxisqvkiwx" path="res://Assests/Velocorapter_Spritesheet/Velocorapter.png" id="1_xk200"]
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_xk200"]
+atlas = ExtResource("1_xk200")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_67qsh"]
+atlas = ExtResource("1_xk200")
+region = Rect2(256, 0, 64, 64)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_yuocc"]
 atlas = ExtResource("1_xk200")
 region = Rect2(0, 0, 64, 64)
@@ -24,6 +32,17 @@ region = Rect2(0, 0, 64, 64)
 
 [resource]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xk200")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_67qsh")
+}],
+"loop": true,
+"name": &"DASH",
+"speed": 3.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_yuocc")

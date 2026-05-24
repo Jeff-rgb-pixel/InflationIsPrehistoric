@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FossilInfo" format=3 uid="uid://7wv2v1ot76il"]
+
+[ext_resource type="Script" uid="uid://bbpqopecgcrgf" path="res://Scripts/FossilInfo.gd" id="1_hn0gy"]
+[ext_resource type="Texture2D" uid="uid://cv2j04ajfnxo0" path="res://Assests/Fossils/SpeedFossil.png" id="2_bukdy"]
+
+[resource]
+script = ExtResource("1_hn0gy")
+modifier_for = "SPEED"
+amount = 50.0
+texture = ExtResource("2_bukdy")
+description = "Increases your base speed by:"
+increment = 30.0
+metadata/_custom_type_script = "uid://bbpqopecgcrgf"

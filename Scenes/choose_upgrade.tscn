@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://cn8aajb4om6df"]
+
+[ext_resource type="Texture2D" uid="uid://cv2j04ajfnxo0" path="res://Assests/Fossils/SpeedFossil.png" id="1_fkgev"]
+[ext_resource type="Script" uid="uid://dxwhgdflbpet5" path="res://Scripts/choose_upgrade.gd" id="1_mvohx"]
+[ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="3_jvje3"]
+
+[node name="ChooseUpgrade" type="CanvasLayer" unique_id=1179067306]
+script = ExtResource("1_mvohx")
+
+[node name="Control" type="Control" parent="." unique_id=940698240]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=1025315128]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/NinePatchRect" unique_id=283192360]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -388.0
+offset_top = -128.0
+offset_right = 388.0
+offset_bottom = 128.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Fossil" type="VBoxContainer" parent="Control/NinePatchRect/HBoxContainer" unique_id=1382006123]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Control/NinePatchRect/HBoxContainer/Fossil" unique_id=373233461]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+
+[node name="Fossil1Sprite" type="Sprite2D" parent="Control/NinePatchRect/HBoxContainer/Fossil/Panel" unique_id=86863639]
+texture_filter = 1
+position = Vector2(112, 129)
+scale = Vector2(3.9687495, 4)
+texture = ExtResource("1_fkgev")
+
+[node name="Description1" type="RichTextLabel" parent="Control/NinePatchRect/HBoxContainer/Fossil" unique_id=454751161]
+texture_filter = 1
+custom_minimum_size = Vector2(256, 100)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("3_jvje3")
+bbcode_enabled = true
+text = "test"
+
+[node name="Button1" type="Button" parent="Control/NinePatchRect/HBoxContainer/Fossil" unique_id=156288683]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SELECT"
+
+[node name="Fossil2" type="VBoxContainer" parent="Control/NinePatchRect/HBoxContainer" unique_id=851041869]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=127952438]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+
+[node name="Fossil2Sprite" type="Sprite2D" parent="Control/NinePatchRect/HBoxContainer/Fossil2/Panel" unique_id=891834501]
+texture_filter = 1
+position = Vector2(112, 129)
+scale = Vector2(3.9687495, 4)
+texture = ExtResource("1_fkgev")
+
+[node name="Description2" type="RichTextLabel" parent="Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=972463622]
+texture_filter = 1
+custom_minimum_size = Vector2(256, 100)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("3_jvje3")
+bbcode_enabled = true
+text = "test"
+
+[node name="Button2" type="Button" parent="Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=1099083026]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SELECT"
+
+[node name="Fossil3" type="VBoxContainer" parent="Control/NinePatchRect/HBoxContainer" unique_id=126120916]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=1025218311]
+custom_minimum_size = Vector2(256, 256)
+layout_mode = 2
+
+[node name="Fossil3Sprite" type="Sprite2D" parent="Control/NinePatchRect/HBoxContainer/Fossil3/Panel" unique_id=2043273953]
+texture_filter = 1
+position = Vector2(112, 129)
+scale = Vector2(3.9687495, 4)
+texture = ExtResource("1_fkgev")
+
+[node name="Description3" type="RichTextLabel" parent="Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=621906415]
+texture_filter = 1
+custom_minimum_size = Vector2(256, 100)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/normal_font = ExtResource("3_jvje3")
+bbcode_enabled = true
+text = "test"
+
+[node name="Button3" type="Button" parent="Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=670083312]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "SELECT"
+
+[connection signal="pressed" from="Control/NinePatchRect/HBoxContainer/Fossil/Button1" to="." method="_on_button_1_pressed"]
+[connection signal="pressed" from="Control/NinePatchRect/HBoxContainer/Fossil2/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Control/NinePatchRect/HBoxContainer/Fossil3/Button3" to="." method="_on_button_3_pressed"]

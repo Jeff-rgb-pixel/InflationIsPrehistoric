@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FossilInfo" format=3 uid="uid://bjwqgyqfo8smo"]
+
+[ext_resource type="Script" uid="uid://bbpqopecgcrgf" path="res://Scripts/FossilInfo.gd" id="1_mi3mk"]
+[ext_resource type="Texture2D" uid="uid://bpc530d2sidt5" path="res://Assests/Fossils/CooldownFossil.png" id="2_h3hot"]
+
+[resource]
+script = ExtResource("1_mi3mk")
+modifier_for = "Cooldown"
+amount = 0.5
+texture = ExtResource("2_h3hot")
+description = "Reduces the cooldown time for dash by:"
+increment = 0.3
+metadata/_custom_type_script = "uid://bbpqopecgcrgf"

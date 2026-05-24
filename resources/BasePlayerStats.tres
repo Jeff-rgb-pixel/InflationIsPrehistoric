@@ -1,15 +1,17 @@
-[gd_resource type="Resource" script_class="VelocorapterStats" format=3 uid="uid://c4jryjjn8cl4v"]
+[gd_resource type="Resource" script_class="VelocorapterStats" format=3 uid="uid://d2neueia01ck8"]
 
 [ext_resource type="Script" uid="uid://55re3y5txln1" path="res://FoodItem.gd" id="1_seul5"]
 [ext_resource type="Script" uid="uid://xgler205yx6n" path="res://playerStats.gd" id="1_squ7o"]
-[ext_resource type="Resource" uid="uid://bvs4jtxp38ra3" path="res://resources/Meat.tres" id="5_7ox4g"]
-[ext_resource type="Resource" uid="uid://brumv1ip7jfsi" path="res://resources/Orange.tres" id="6_7ox4g"]
+[ext_resource type="Resource" uid="uid://brumv1ip7jfsi" path="res://resources/Orange.tres" id="2_seul5"]
+[ext_resource type="Resource" uid="uid://bvs4jtxp38ra3" path="res://resources/Meat.tres" id="3_n71sb"]
 
 [resource]
 script = ExtResource("1_squ7o")
-SPEED = 400.0
+SPEED = 250.0
 DASH_MULTIPLIER = 2.5
 DASH_DURATION = 0.2
+DASH_REFRESH = 5.0
+ATTACK_REFRESH = 3.0
 MONEY = 10.0
-ITEMS = Array[ExtResource("1_seul5")]([ExtResource("6_7ox4g"), ExtResource("5_7ox4g")])
+ITEMS = Array[ExtResource("1_seul5")]([ExtResource("2_seul5"), ExtResource("2_seul5"), ExtResource("3_n71sb")])
 metadata/_custom_type_script = "uid://xgler205yx6n"

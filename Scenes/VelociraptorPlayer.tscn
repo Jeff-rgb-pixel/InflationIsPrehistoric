@@ -1,11 +1,37 @@
 [gd_scene format=3 uid="uid://blhhec7e5t3xg"]
 
 [ext_resource type="Script" uid="uid://de3umvyuxswke" path="res://Scripts/velociraptor_player.gd" id="1_you8l"]
-[ext_resource type="Resource" path="res://resources/BasePlayerStats.tres" id="2_yuocc"]
+[ext_resource type="Resource" uid="uid://bequ7xr3m80a1" path="res://resources/BasePlayerStats.tres" id="2_yuocc"]
 [ext_resource type="SpriteFrames" uid="uid://6jl7vgw661xw" path="res://resources/SpriteFrames/Veloceraptor.tres" id="3_yuocc"]
+[ext_resource type="Texture2D" uid="uid://ci30n7jj1rtu8" path="res://Assests/UI/Groundparticles.png" id="4_3lcyd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r5yxr"]
 size = Vector2(17.525774, 19.587631)
+
+[sub_resource type="Gradient" id="Gradient_yuocc"]
+colors = PackedColorArray(0.59263194, 0.5841363, 5.7756904e-07, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3lcyd"]
+gradient = SubResource("Gradient_yuocc")
+width = 315
+height = 315
+fill = 1
+fill_from = Vector2(0.45584047, 0.52136755)
+fill_to = Vector2(0.10467447, 0.83760685)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_yuocc"]
+radius = 23.0
+height = 58.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kgqs2"]
+particle_flag_disable_z = true
+angle_min = -58.99999
+angle_max = 70.80001
+direction = Vector3(-12.19, -5.88, 0)
+spread = 6.943
+flatness = 0.429
+initial_velocity_max = 82.43
+gravity = Vector3(0, 98, 0)
 
 [node name="Valocaraptor" type="CharacterBody2D" unique_id=750932822]
 z_index = 1
@@ -16,8 +42,8 @@ player_stats = ExtResource("2_yuocc")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1663504550]
 texture_filter = 1
 sprite_frames = ExtResource("3_yuocc")
-animation = &"IDLE"
-frame_progress = 0.7778823
+animation = &"DASH"
+frame_progress = 0.6278637
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=518934589]
 position = Vector2(0.9999999, 11.000001)
@@ -27,3 +53,26 @@ shape = SubResource("RectangleShape2D_r5yxr")
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=1339697903]
 unique_name_in_owner = true
 target_position = Vector2(0, 54)
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=2133972615]
+texture = SubResource("GradientTexture2D_3lcyd")
+
+[node name="BITE" type="Area2D" parent="." unique_id=1646966690]
+unique_name_in_owner = true
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BITE" unique_id=1944050025]
+position = Vector2(29, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_yuocc")
+
+[node name="GroundParticles" type="GPUParticles2D" parent="." unique_id=893942962]
+visible = false
+texture_filter = 1
+position = Vector2(-5, 23)
+amount = 5
+texture = ExtResource("4_3lcyd")
+lifetime = 0.71
+process_material = SubResource("ParticleProcessMaterial_kgqs2")
+
+[connection signal="body_entered" from="BITE" to="." method="_on_bite_body_entered"]

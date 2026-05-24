@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ctl22jd27h5iu"]
+
+[ext_resource type="Script" uid="uid://dg30dhi30i1q8" path="res://Scripts/mainmenu.gd" id="1_web8u"]
+[ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="2_rtnl3"]
+
+[node name="MAINMENU" type="CanvasLayer" unique_id=1124040782]
+script = ExtResource("1_web8u")
+
+[node name="START" type="Button" parent="." unique_id=1752644596]
+offset_left = 50.0
+offset_top = 187.0
+offset_right = 257.0
+offset_bottom = 266.0
+theme_override_colors/font_color = Color(0.8173482, 0.65721923, 0.3294726, 1)
+theme_override_colors/font_hover_color = Color(0.76652133, 0.8128475, 0.5172617, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("2_rtnl3")
+theme_override_font_sizes/font_size = 56
+text = "Start"
+
+[connection signal="pressed" from="START" to="." method="_on_start_pressed"]

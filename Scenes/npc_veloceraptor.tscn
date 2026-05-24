@@ -2,11 +2,24 @@
 
 [ext_resource type="Script" uid="uid://cobm7kk3itsqw" path="res://Scripts/npc_veloceraptor.gd" id="1_i7fgf"]
 [ext_resource type="SpriteFrames" uid="uid://6jl7vgw661xw" path="res://resources/SpriteFrames/Veloceraptor.tres" id="1_uge83"]
+[ext_resource type="Texture2D" uid="uid://bciowhu0omv3e" path="res://Assests/Money.png" id="3_dseqr"]
+[ext_resource type="Texture2D" uid="uid://kjwpgamw48mx" path="res://Assests/UI/bloodparticles.png" id="4_x8ide"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i7fgf"]
 radius = 11.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_x8ide"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_q7qgd"]
+particle_flag_disable_z = true
+angle_min = 92.90001
+angle_max = 288.0
+direction = Vector3(1, -6.59, 0)
+initial_velocity_max = 109.29
+gravity = Vector3(0, 98, 0)
+
 [node name="NPC_Veloceraptor" type="CharacterBody2D" unique_id=52386388]
+self_modulate = Color(2.6034334, 2.6034334, 2.6034334, 1)
 z_index = 1
 collision_layer = 2
 collision_mask = 3
@@ -16,6 +29,7 @@ script = ExtResource("1_i7fgf")
 texture_filter = 1
 sprite_frames = ExtResource("1_uge83")
 animation = &"IDLE"
+frame_progress = 0.9848129
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1410943296]
 position = Vector2(1, 16)
@@ -34,3 +48,24 @@ target_position = Vector2(39, 0)
 
 [node name="LEFT" type="RayCast2D" parent="Directions" unique_id=1799444082]
 target_position = Vector2(-43, 0)
+
+[node name="MoneyDrop" type="Sprite2D" parent="." unique_id=1324631304]
+visible = false
+modulate = Color(2.6034334, 2.6034334, 2.6034334, 1)
+texture_filter = 1
+texture = ExtResource("3_dseqr")
+
+[node name="MoneyArea" type="Area2D" parent="MoneyDrop" unique_id=1378596845]
+unique_name_in_owner = true
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MoneyDrop/MoneyArea" unique_id=2062087414]
+shape = SubResource("CircleShape2D_x8ide")
+
+[node name="BloodParticles" type="GPUParticles2D" parent="." unique_id=783786214]
+texture_filter = 1
+emitting = false
+texture = ExtResource("4_x8ide")
+process_material = SubResource("ParticleProcessMaterial_q7qgd")
+
+[connection signal="body_entered" from="MoneyDrop/MoneyArea" to="." method="_on_money_area_body_entered"]

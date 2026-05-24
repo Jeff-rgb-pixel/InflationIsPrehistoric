@@ -2,10 +2,77 @@
 
 [ext_resource type="Script" uid="uid://dflnnqhfp3i7d" path="res://Scripts/player_ui.gd" id="1_dxtgh"]
 [ext_resource type="Texture2D" uid="uid://bciowhu0omv3e" path="res://Assests/Money.png" id="1_ohrjl"]
+[ext_resource type="Resource" uid="uid://d0xmj7rwduci" path="res://resources/BasePlayerStats.tres" id="2_3nrpj"]
 [ext_resource type="Texture2D" uid="uid://c6ajgeplyfyy1" path="res://Assests/UI/Panel.png" id="2_vi3dy"]
 [ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="3_qipxh"]
 [ext_resource type="Texture2D" uid="uid://bh4jo5he6xjga" path="res://Assests/Foods/Apple.png" id="4_46yqn"]
-[ext_resource type="Texture2D" uid="uid://d1vbdf7hwb02k" path="res://Assests/Fossils/FossilBase.png" id="6_jbpjp"]
+[ext_resource type="Texture2D" uid="uid://dqwfb3ikhhjk0" path="res://Assests/UI/Sprintempty.png" id="7_6jssq"]
+[ext_resource type="Texture2D" uid="uid://cxfmjs01r6fct" path="res://Assests/UI/SprintFull.png" id="7_uflt7"]
+
+[sub_resource type="Animation" id="Animation_3nrpj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dashemblem:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Attackemblem:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_i0isd"]
+resource_name = "UseAttack"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Attackemblem:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_slp1l"]
+resource_name = "UseDash"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Dashemblem:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.3, 1.3), Vector2(1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_i0isd"]
+_data = {
+&"RESET": SubResource("Animation_3nrpj"),
+&"UseAttack": SubResource("Animation_i0isd"),
+&"UseDash": SubResource("Animation_slp1l")
+}
 
 [node name="PlayerUI" type="Control" unique_id=1306355799]
 z_index = 3
@@ -19,6 +86,7 @@ grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1_dxtgh")
+player_stats = ExtResource("2_3nrpj")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=233100914]
 layout_mode = 0
@@ -120,73 +188,50 @@ text = "AMOUNT"
 layout_mode = 2
 columns = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/Fossils" unique_id=2005149876]
+[node name="FossilsContainer" type="HBoxContainer" parent="VBoxContainer/Fossils" unique_id=2005149876]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 
-[node name="Fossil1" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=111145371]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=842205513]
+libraries/ = SubResource("AnimationLibrary_i0isd")
 
-[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil1" unique_id=739826441]
+[node name="Dashemblem" type="Panel" parent="." unique_id=195566626]
 custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+layout_mode = 0
+offset_top = 222.0
+offset_right = 64.0
+offset_bottom = 286.0
+size_flags_horizontal = 0
+size_flags_vertical = 10
 
-[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil1/Panel" unique_id=180997815]
+[node name="DashProgress" type="TextureProgressBar" parent="Dashemblem" unique_id=2037287058]
+unique_name_in_owner = true
 texture_filter = 1
-position = Vector2(31, 31)
-texture = ExtResource("6_jbpjp")
+layout_mode = 0
+offset_right = 64.0
+offset_bottom = 63.0
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("7_6jssq")
+texture_progress = ExtResource("7_uflt7")
 
-[node name="Fossil2" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=564595007]
+[node name="Attackemblem" type="Panel" parent="." unique_id=1792233954]
 custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
+layout_mode = 0
+offset_left = 69.0
+offset_top = 222.0
+offset_right = 133.0
+offset_bottom = 286.0
 
-[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil2" unique_id=1278983290]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil2/Panel" unique_id=647302972]
+[node name="AttackProgress" type="TextureProgressBar" parent="Attackemblem" unique_id=2141493429]
 texture_filter = 1
-position = Vector2(31, 31)
-texture = ExtResource("6_jbpjp")
-
-[node name="Fossil3" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=80949153]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil3" unique_id=2103561468]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil3/Panel" unique_id=1301926171]
-texture_filter = 1
-position = Vector2(31, 31)
-texture = ExtResource("6_jbpjp")
-
-[node name="Fossil4" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=1157966935]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil4" unique_id=333487515]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil4/Panel" unique_id=538577300]
-texture_filter = 1
-position = Vector2(31, 31)
-texture = ExtResource("6_jbpjp")
-
-[node name="Fossil5" type="PanelContainer" parent="VBoxContainer/Fossils/HBoxContainer" unique_id=1951742197]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Panel" type="Panel" parent="VBoxContainer/Fossils/HBoxContainer/Fossil5" unique_id=408085836]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-
-[node name="Fossil1" type="Sprite2D" parent="VBoxContainer/Fossils/HBoxContainer/Fossil5/Panel" unique_id=764386474]
-texture_filter = 1
-position = Vector2(31, 31)
-texture = ExtResource("6_jbpjp")
+layout_mode = 0
+offset_left = 1.0
+offset_right = 41.0
+offset_bottom = 40.0
+value = 100.0
+fill_mode = 4
+texture_under = ExtResource("7_6jssq")
+texture_progress = ExtResource("7_uflt7")

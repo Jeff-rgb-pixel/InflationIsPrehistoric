@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FossilInfo" format=3 uid="uid://bhrwldjg2guqb"]
+
+[ext_resource type="Script" uid="uid://bbpqopecgcrgf" path="res://Scripts/FossilInfo.gd" id="1_sdxm0"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_drbvm"]
+load_path = "res://.godot/imported/AttackFossil.png-33c7a190785b9ed83b432b8087eb05b8.ctex"
+
+[resource]
+script = ExtResource("1_sdxm0")
+modifier_for = "AttackSpeed"
+amount = 0.3
+texture = SubResource("CompressedTexture2D_drbvm")
+description = "Decreases attack cooldown time by:"
+increment = 0.2
+metadata/_custom_type_script = "uid://bbpqopecgcrgf"

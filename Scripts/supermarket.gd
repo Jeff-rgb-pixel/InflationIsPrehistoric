@@ -5,6 +5,7 @@ extends Node2D
 @export var starting_time : float
 @onready var run_timer: Timer = $RunTimer
 @onready var time_label: Label = %TimeLabel
+@onready var food_needed: Label = %FoodNeeded
 
 @onready var tile_map: TileMap = $TileMap
 var last_width : int
@@ -26,12 +27,11 @@ var current_NPC : Array = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	#spawn initial block
+	food_needed.text = "FOOD GOAL: " + str(Global.FOOD_NEEDED)
 	last_width = width
 	last_height = height
-	generate_area(0,width,height)
+	generate_area(5,width,height)
 	#=============timer attributes=============
-	print(starting_time)
-	
 	time_left = starting_time
 	run_timer.timeout.connect(_on_timer_tick)
 	run_timer.start()
@@ -50,8 +50,8 @@ func _process(delta: float) -> void:
 		Maintransition.handle_transition("res://Scenes/feed_trex.tscn")
 func generate_area(start_width:int,end_width:int,height:int):
 	#make the floor first
-	print("Printing tiles from: ")
-	print(start_width," : ",end_width)
+	#print("Printing tiles from: ")
+	#print(start_width," : ",end_width)
 	var light = Vector2i(0,0)
 	var dark = Vector2i(1,0)
 	for i in range(0,4):
@@ -126,7 +126,6 @@ func is_shelf_at(tile_pos: Vector2i) -> bool:
 		
 func _on_timer_tick():
 	time_left-= run_timer.wait_time
-	print(time_left)
 	update_time_display()
 func update_time_display():
 	var minutes = int(time_left)/60
