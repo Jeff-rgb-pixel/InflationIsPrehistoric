@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="FossilInfo" format=3 uid="uid://cbbky0jyxdp0m"]
+
+[ext_resource type="Script" uid="uid://bbpqopecgcrgf" path="res://Scripts/FossilInfo.gd" id="1_dbcpd"]
+[ext_resource type="Texture2D" uid="uid://dhrg1e0fg58uh" path="res://Assests/Fossils/AppleFossil.png" id="2_akevs"]
+
+[resource]
+script = ExtResource("1_dbcpd")
+modifier_for = "Food"
+amount = 1.0
+texture = ExtResource("2_akevs")
+description = "Adds a multiplier to food you gather by:"
+increment = 1.0
+metadata/_custom_type_script = "uid://bbpqopecgcrgf"

@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://d2itd4wv40kdt" path="res://Scenes/player_ui.tscn" id="3_vjlop"]
 [ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="4_qig8d"]
 [ext_resource type="Texture2D" uid="uid://dj3ud3owtwvmv" path="res://Assests/GrocerFlooreffects.png" id="5_ch3im"]
+[ext_resource type="AudioStream" uid="uid://b1nsq6ukc1tfg" path="res://Assests/Sounds/dinomartv3.wav" id="7_67kjv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ubsb6"]
 texture = ExtResource("2_ubsb6")
@@ -40,6 +41,43 @@ sources/1 = SubResource("TileSetAtlasSource_qig8d")
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p5xn0"]
 normal = Vector2(-1, 1.509958e-07)
 
+[sub_resource type="Animation" id="Animation_67kjv"]
+resource_name = "Fade_out_labels"
+length = 4.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Veloceraptor/Camera2D/CanvasLayer/DayNumber:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nljq6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Veloceraptor/Camera2D/CanvasLayer/DayNumber:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vd31b"]
+_data = {
+&"Fade_out_labels": SubResource("Animation_67kjv"),
+&"RESET": SubResource("Animation_nljq6")
+}
+
 [node name="Supermarket" type="Node2D" unique_id=1064977084]
 y_sort_enabled = true
 script = ExtResource("1_p5xn0")
@@ -64,9 +102,9 @@ position_smoothing_enabled = true
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 9.0
+offset_left = 28.0
 offset_top = 4.0
-offset_right = 73.00001
+offset_right = 92.00001
 offset_bottom = 68.0
 grow_horizontal = 1
 grow_vertical = 1
@@ -93,9 +131,9 @@ text = "TIMER"
 unique_name_in_owner = true
 z_index = 3
 texture_filter = 1
-offset_left = 750.0
+offset_left = 725.0
 offset_top = 21.0
-offset_right = 981.4286
+offset_right = 942.1429
 offset_bottom = 55.0
 scale = Vector2(1.4, 1.4)
 theme_override_colors/font_color = Color(0.87451166, 0.63860387, 0.5234419, 1)
@@ -107,6 +145,47 @@ theme_override_fonts/font = ExtResource("4_qig8d")
 theme_override_font_sizes/font_size = 32
 text = "Goal"
 autowrap_mode = 3
+
+[node name="DayNumber" type="Label" parent="Veloceraptor/Camera2D/CanvasLayer" unique_id=1589303527]
+unique_name_in_owner = true
+light_mask = 0
+z_index = 4
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -79.0
+offset_top = 101.0
+offset_right = 73.0
+offset_bottom = 174.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("4_qig8d")
+theme_override_font_sizes/font_size = 70
+text = "TEST"
+
+[node name="InflationRate" type="Label" parent="Veloceraptor/Camera2D/CanvasLayer/DayNumber" unique_id=1654561238]
+unique_name_in_owner = true
+light_mask = 0
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -76.0
+offset_top = 49.0
+offset_right = 76.0
+offset_bottom = 122.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("4_qig8d")
+theme_override_font_sizes/font_size = 70
+text = "TEST"
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1133062848]
 texture_filter = 2
@@ -136,7 +215,15 @@ shape = SubResource("WorldBoundaryShape2D_p5xn0")
 [node name="RunTimer" type="Timer" parent="." unique_id=1677029326]
 
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=570752944]
-color = Color(0.25699398, 0.38688272, 0.20311642, 1)
+color = Color(0.690583, 0.71438485, 0.6788025, 1)
+
+[node name="MainMusic" type="AudioStreamPlayer" parent="." unique_id=655587928]
+stream = ExtResource("7_67kjv")
+volume_db = -19.882
+autoplay = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=569534093]
+libraries/ = SubResource("AnimationLibrary_vd31b")
 
 [connection signal="AttackRefresh" from="Veloceraptor/Camera2D/CanvasLayer/PlayerUI" to="Veloceraptor" method="_on_player_ui_attack_refresh"]
 [connection signal="SprintRefresh" from="Veloceraptor/Camera2D/CanvasLayer/PlayerUI" to="Veloceraptor" method="_on_player_ui_sprint_refresh"]

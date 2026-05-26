@@ -1,12 +1,13 @@
-[gd_resource type="Resource" script_class="FossilList" format=3 uid="uid://ck5rmhskixi27"]
+[gd_resource type="Resource" script_class="FossilList" format=3 uid="uid://bpc00s7yyrsyu"]
 
 [ext_resource type="Script" uid="uid://bbpqopecgcrgf" path="res://Scripts/FossilInfo.gd" id="1_eewb3"]
 [ext_resource type="Resource" uid="uid://7wv2v1ot76il" path="res://resources/Fossils/Speed_Fossil.tres" id="2_blpnm"]
 [ext_resource type="Script" uid="uid://b1ycqn7l16qr3" path="res://Scripts/FossilList.gd" id="3_a255w"]
 [ext_resource type="Resource" uid="uid://bjwqgyqfo8smo" path="res://resources/Fossils/Cooldown_Fossil.tres" id="3_blpnm"]
 [ext_resource type="Resource" uid="uid://bhrwldjg2guqb" path="res://resources/Fossils/AttackSpeed_Fossil.tres" id="4_a255w"]
+[ext_resource type="Resource" uid="uid://cbbky0jyxdp0m" path="res://resources/Fossils/AppleFossil.tres" id="5_hltwe"]
 
 [resource]
 script = ExtResource("3_a255w")
-Fossils = Array[ExtResource("1_eewb3")]([ExtResource("2_blpnm"), ExtResource("3_blpnm"), ExtResource("4_a255w")])
+Fossils = Array[ExtResource("1_eewb3")]([ExtResource("2_blpnm"), ExtResource("3_blpnm"), ExtResource("4_a255w"), ExtResource("5_hltwe")])
 metadata/_custom_type_script = "uid://b1ycqn7l16qr3"

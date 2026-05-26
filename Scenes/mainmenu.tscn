@@ -2,21 +2,38 @@
 
 [ext_resource type="Script" uid="uid://dg30dhi30i1q8" path="res://Scripts/mainmenu.gd" id="1_web8u"]
 [ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="2_rtnl3"]
+[ext_resource type="Texture2D" uid="uid://bws2svgpwts5l" path="res://Assests/UI/notWalmart.png" id="3_rtnl3"]
 
 [node name="MAINMENU" type="CanvasLayer" unique_id=1124040782]
 script = ExtResource("1_web8u")
 
 [node name="START" type="Button" parent="." unique_id=1752644596]
-offset_left = 50.0
-offset_top = 187.0
-offset_right = 257.0
-offset_bottom = 266.0
+offset_left = 449.0
+offset_top = 447.0
+offset_right = 656.0
+offset_bottom = 526.0
+scale = Vector2(1.4406738, 1.1962888)
 theme_override_colors/font_color = Color(0.8173482, 0.65721923, 0.3294726, 1)
 theme_override_colors/font_hover_color = Color(0.76652133, 0.8128475, 0.5172617, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 7
+theme_override_constants/outline_size = 32
 theme_override_fonts/font = ExtResource("2_rtnl3")
 theme_override_font_sizes/font_size = 56
 text = "Start"
+flat = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=728865628]
+z_index = -1
+position = Vector2(542, 362)
+texture = ExtResource("3_rtnl3")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1855479259]
+z_index = -1
+offset_left = 464.0
+offset_top = 441.0
+offset_right = 738.0
+offset_bottom = 541.0
+mouse_filter = 2
+color = Color(0.5929673, 0.45900762, 0.2851483, 1)
 
 [connection signal="pressed" from="START" to="." method="_on_start_pressed"]

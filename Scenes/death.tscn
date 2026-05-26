@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://baw20a8kneh8"]
+
+[ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="1_g62mh"]
+[ext_resource type="Script" uid="uid://smkiikrh1y88" path="res://Scripts/death.gd" id="1_mna5k"]
+
+[sub_resource type="Gradient" id="Gradient_mna5k"]
+colors = PackedColorArray(0.25981167, 0, 0.03178496, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rsl6c"]
+gradient = SubResource("Gradient_mna5k")
+fill_to = Vector2(0, 1)
+
+[node name="DEATH" type="Node2D" unique_id=921339721]
+script = ExtResource("1_mna5k")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2078125986]
+offset_right = 1076.0
+offset_bottom = 720.0
+texture = SubResource("GradientTexture2D_rsl6c")
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=1366695526]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -211.5
+offset_top = -33.5
+offset_right = 211.5
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+theme_override_fonts/font = ExtResource("1_g62mh")
+theme_override_font_sizes/font_size = 64
+text = "GAME OVER
+The T-Rex ate you instead"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="START" type="Button" parent="." unique_id=47894445]
+offset_left = 369.0
+offset_top = 453.0
+offset_right = 720.0
+offset_bottom = 532.0
+theme_override_colors/font_color = Color(0.8173482, 0.65721923, 0.3294726, 1)
+theme_override_colors/font_hover_color = Color(0.76652133, 0.8128475, 0.5172617, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_fonts/font = ExtResource("1_g62mh")
+theme_override_font_sizes/font_size = 56
+text = "Start OVER?"
+
+[connection signal="pressed" from="START" to="." method="_on_start_pressed"]

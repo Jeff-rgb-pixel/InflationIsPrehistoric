@@ -3,11 +3,108 @@
 [ext_resource type="Texture2D" uid="uid://cv2j04ajfnxo0" path="res://Assests/Fossils/SpeedFossil.png" id="1_fkgev"]
 [ext_resource type="Script" uid="uid://dxwhgdflbpet5" path="res://Scripts/choose_upgrade.gd" id="1_mvohx"]
 [ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="3_jvje3"]
+[ext_resource type="Texture2D" uid="uid://bfa7nx5tj2yrj" path="res://Assests/Fossils/FossilPodium.png" id="3_p162d"]
+[ext_resource type="Texture2D" uid="uid://csqivw8tsjlty" path="res://Assests/Fossils/Fossilbreak.png" id="4_dhieo"]
+[ext_resource type="Texture2D" uid="uid://bpyg2dw01attl" path="res://Assests/Fossils/FossilPodiumBase.png" id="5_p162d"]
+[ext_resource type="AudioStream" uid="uid://cjua5mmxdn8e5" path="res://Assests/Sounds/crushy sound.wav" id="7_xr63d"]
 
-[node name="ChooseUpgrade" type="CanvasLayer" unique_id=1179067306]
+[sub_resource type="AtlasTexture" id="AtlasTexture_xr63d"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wrs1t"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxft3"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6il2j"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aftdw"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr63r"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_33q8o"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mbjrq"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j6btw"]
+atlas = ExtResource("4_dhieo")
+region = Rect2(512, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vvtp5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xr63d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wrs1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lxft3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6il2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_aftdw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vr63r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_33q8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mbjrq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j6btw")
+}],
+"loop": false,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_dhieo"]
+offsets = PackedFloat32Array(0, 0.517341)
+colors = PackedColorArray(0.9110753, 0.62216336, 0.27938545, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xr63d"]
+gradient = SubResource("Gradient_dhieo")
+width = 84
+height = 186
+fill = 1
+fill_from = Vector2(0.47008547, 0)
+fill_to = Vector2(0.4871795, 1)
+
+[sub_resource type="Gradient" id="Gradient_xr63d"]
+colors = PackedColorArray(0.101960786, 0.09019608, 0.11372549, 1, 0.76103556, 0.45628613, 0.3061818, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wrs1t"]
+gradient = SubResource("Gradient_xr63d")
+fill_from = Vector2(0.46581197, 0.0042735045)
+fill_to = Vector2(0.53846157, 0.99572647)
+
+[node name="ChooseUpgrade" type="Node2D" unique_id=212714537]
 script = ExtResource("1_mvohx")
 
-[node name="Control" type="Control" parent="." unique_id=940698240]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1842409340]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=940698240]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,7 +112,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="NinePatchRect" type="NinePatchRect" parent="Control" unique_id=1025315128]
+[node name="NinePatchRect" type="NinePatchRect" parent="CanvasLayer/Control" unique_id=1025315128]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -25,7 +122,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/NinePatchRect" unique_id=283192360]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/Control/NinePatchRect" unique_id=283192360]
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 1
 anchors_preset = 8
@@ -40,20 +137,15 @@ offset_bottom = 128.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Fossil" type="VBoxContainer" parent="Control/NinePatchRect/HBoxContainer" unique_id=1382006123]
+[node name="Fossil" type="VBoxContainer" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer" unique_id=1382006123]
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Control/NinePatchRect/HBoxContainer/Fossil" unique_id=373233461]
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil" unique_id=373233461]
+self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="Fossil1Sprite" type="Sprite2D" parent="Control/NinePatchRect/HBoxContainer/Fossil/Panel" unique_id=86863639]
-texture_filter = 1
-position = Vector2(112, 129)
-scale = Vector2(3.9687495, 4)
-texture = ExtResource("1_fkgev")
-
-[node name="Description1" type="RichTextLabel" parent="Control/NinePatchRect/HBoxContainer/Fossil" unique_id=454751161]
+[node name="Description1" type="RichTextLabel" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil" unique_id=454751161]
 texture_filter = 1
 custom_minimum_size = Vector2(256, 100)
 layout_mode = 2
@@ -63,26 +155,21 @@ theme_override_fonts/normal_font = ExtResource("3_jvje3")
 bbcode_enabled = true
 text = "test"
 
-[node name="Button1" type="Button" parent="Control/NinePatchRect/HBoxContainer/Fossil" unique_id=156288683]
+[node name="Button1" type="Button" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil" unique_id=156288683]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "SELECT"
 
-[node name="Fossil2" type="VBoxContainer" parent="Control/NinePatchRect/HBoxContainer" unique_id=851041869]
+[node name="Fossil2" type="VBoxContainer" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer" unique_id=851041869]
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=127952438]
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=127952438]
+self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="Fossil2Sprite" type="Sprite2D" parent="Control/NinePatchRect/HBoxContainer/Fossil2/Panel" unique_id=891834501]
-texture_filter = 1
-position = Vector2(112, 129)
-scale = Vector2(3.9687495, 4)
-texture = ExtResource("1_fkgev")
-
-[node name="Description2" type="RichTextLabel" parent="Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=972463622]
+[node name="Description2" type="RichTextLabel" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=972463622]
 texture_filter = 1
 custom_minimum_size = Vector2(256, 100)
 layout_mode = 2
@@ -92,26 +179,21 @@ theme_override_fonts/normal_font = ExtResource("3_jvje3")
 bbcode_enabled = true
 text = "test"
 
-[node name="Button2" type="Button" parent="Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=1099083026]
+[node name="Button2" type="Button" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil2" unique_id=1099083026]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "SELECT"
 
-[node name="Fossil3" type="VBoxContainer" parent="Control/NinePatchRect/HBoxContainer" unique_id=126120916]
+[node name="Fossil3" type="VBoxContainer" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer" unique_id=126120916]
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=1025218311]
+[node name="Panel" type="Panel" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=1025218311]
+self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(256, 256)
 layout_mode = 2
 
-[node name="Fossil3Sprite" type="Sprite2D" parent="Control/NinePatchRect/HBoxContainer/Fossil3/Panel" unique_id=2043273953]
-texture_filter = 1
-position = Vector2(112, 129)
-scale = Vector2(3.9687495, 4)
-texture = ExtResource("1_fkgev")
-
-[node name="Description3" type="RichTextLabel" parent="Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=621906415]
+[node name="Description3" type="RichTextLabel" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=621906415]
 texture_filter = 1
 custom_minimum_size = Vector2(256, 100)
 layout_mode = 2
@@ -121,12 +203,125 @@ theme_override_fonts/normal_font = ExtResource("3_jvje3")
 bbcode_enabled = true
 text = "test"
 
-[node name="Button3" type="Button" parent="Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=670083312]
+[node name="Button3" type="Button" parent="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil3" unique_id=670083312]
 custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 4
 text = "SELECT"
 
-[connection signal="pressed" from="Control/NinePatchRect/HBoxContainer/Fossil/Button1" to="." method="_on_button_1_pressed"]
-[connection signal="pressed" from="Control/NinePatchRect/HBoxContainer/Fossil2/Button2" to="." method="_on_button_2_pressed"]
-[connection signal="pressed" from="Control/NinePatchRect/HBoxContainer/Fossil3/Button3" to="." method="_on_button_3_pressed"]
+[node name="Podium1" type="Sprite2D" parent="." unique_id=1575242701]
+z_index = -1
+texture_filter = 1
+position = Vector2(279, 420)
+scale = Vector2(3, 3)
+texture = ExtResource("3_p162d")
+
+[node name="Fossilbreak1" type="AnimatedSprite2D" parent="Podium1" unique_id=1317867335]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-4, -38.33333)
+scale = Vector2(1.359, 1.323)
+sprite_frames = SubResource("SpriteFrames_vvtp5")
+frame = 8
+frame_progress = 1.0
+
+[node name="Fossil1Sprite" type="Sprite2D" parent="Podium1" unique_id=86863639]
+texture_filter = 1
+position = Vector2(-5, -46)
+scale = Vector2(1.3229165, 1.3333334)
+texture = ExtResource("1_fkgev")
+
+[node name="Light1" type="PointLight2D" parent="Podium1" unique_id=1045841342]
+unique_name_in_owner = true
+position = Vector2(0, 0.16667938)
+scale = Vector2(1, 1.9838711)
+color = Color(0.7715457, 0.51580906, 0.29685736, 1)
+energy = 3.54
+texture = SubResource("GradientTexture2D_xr63d")
+
+[node name="Podium2" type="Sprite2D" parent="." unique_id=208802863]
+z_index = -1
+texture_filter = 1
+position = Vector2(536, 420)
+scale = Vector2(3, 3)
+texture = ExtResource("3_p162d")
+
+[node name="Fossilbreak2" type="AnimatedSprite2D" parent="Podium2" unique_id=1245006682]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-6.0000076, -38.33333)
+scale = Vector2(1.359, 1.323)
+sprite_frames = SubResource("SpriteFrames_vvtp5")
+frame = 8
+frame_progress = 1.0
+
+[node name="Fossil2Sprite" type="Sprite2D" parent="Podium2" unique_id=891834501]
+texture_filter = 1
+position = Vector2(-3, -46)
+scale = Vector2(1.3229165, 1.3333334)
+texture = ExtResource("1_fkgev")
+
+[node name="Light2" type="PointLight2D" parent="Podium2" unique_id=1761270238]
+unique_name_in_owner = true
+position = Vector2(0, -16.333328)
+scale = Vector2(1, 1.8064516)
+color = Color(0.7715457, 0.51580906, 0.29685736, 1)
+energy = 3.54
+texture = SubResource("GradientTexture2D_xr63d")
+
+[node name="Podium3" type="Sprite2D" parent="." unique_id=887223474]
+z_index = -1
+texture_filter = 1
+position = Vector2(797.00006, 420)
+scale = Vector2(3, 3)
+texture = ExtResource("3_p162d")
+
+[node name="Fossilbreak3" type="AnimatedSprite2D" parent="Podium3" unique_id=1309436242]
+unique_name_in_owner = true
+visible = false
+position = Vector2(-4.333359, -38.33333)
+scale = Vector2(1.359, 1.323)
+sprite_frames = SubResource("SpriteFrames_vvtp5")
+frame = 8
+frame_progress = 1.0
+
+[node name="Fossil3Sprite" type="Sprite2D" parent="Podium3" unique_id=2043273953]
+texture_filter = 1
+position = Vector2(-4.3333435, -46)
+scale = Vector2(1.3229165, 1.3333334)
+texture = ExtResource("1_fkgev")
+
+[node name="Light3" type="PointLight2D" parent="Podium3" unique_id=1280413020]
+unique_name_in_owner = true
+position = Vector2(0, -19.999985)
+scale = Vector2(1, 1.7670254)
+color = Color(0.7715457, 0.51580906, 0.29685736, 1)
+energy = 3.54
+texture = SubResource("GradientTexture2D_xr63d")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=250711742]
+texture_filter = 1
+position = Vector2(540.5, 666)
+scale = Vector2(16.859375, 1.71875)
+texture = ExtResource("5_p162d")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1918607523]
+z_index = -4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1079.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_wrs1t")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1345089108]
+stream = ExtResource("7_xr63d")
+volume_db = 2.64
+pitch_scale = 1.04
+bus = &"Soundeffects"
+
+[connection signal="pressed" from="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil/Button1" to="." method="_on_button_1_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil2/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/NinePatchRect/HBoxContainer/Fossil3/Button3" to="." method="_on_button_3_pressed"]

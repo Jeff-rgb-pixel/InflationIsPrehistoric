@@ -6,6 +6,7 @@ extends Node2D
 @onready var run_timer: Timer = $RunTimer
 @onready var time_label: Label = %TimeLabel
 @onready var food_needed: Label = %FoodNeeded
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @onready var tile_map: TileMap = $TileMap
 var last_width : int
@@ -21,12 +22,21 @@ var current_carts : Array = []
 const NPC = preload("uid://dg3jlnojvqnfv")
 const not_spawnable = [0,1,2,9,10,11,19,20,21,22,30]
 var current_NPC : Array = []
+const LIGHT = preload("uid://bjaif2jtm4kj1")
+const LIGHT_ROWS = [5,15,25]
+var current_lights:Array = []
+@onready var day_number: Label = %DayNumber
+@onready var inflation_rate: Label = %InflationRate
 
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	starting_time += (15*Global.Day) - 15
 	#spawn initial block
+	canvas_modulate.color = Color("91c57a")
+	day_number.text = "Day: " + str(Global.Day)
+	inflation_rate.text = "Inflation " + str(Global.Inflation_rate)
 	food_needed.text = "FOOD GOAL: " + str(Global.FOOD_NEEDED)
 	last_width = width
 	last_height = height
@@ -36,6 +46,7 @@ func _ready() -> void:
 	run_timer.timeout.connect(_on_timer_tick)
 	run_timer.start()
 	update_time_display()
+	animation_player.play("Fade_out_labels")
 			
 		
 
@@ -76,6 +87,15 @@ func generate_area(start_width:int,end_width:int,height:int):
 					new_shelf.position = tile_map.map_to_local(Vector2i(j, row))
 					add_child(new_shelf)
 					current_shelves.append(new_shelf)
+					
+	# Spawn lights in eligible columns
+	for j in range(start_width, end_width):
+		if j % 5 == 0:
+			for row in LIGHT_ROWS:
+				var new_light = LIGHT.instantiate()
+				new_light.position = tile_map.map_to_local(Vector2i(j, row))
+				add_child(new_light)
+				current_lights.append(new_light)
 					
 	#Spawn Shopping carts
 	for j in randi_range(2,5):
@@ -130,6 +150,8 @@ func _on_timer_tick():
 func update_time_display():
 	var minutes = int(time_left)/60
 	var seconds = int(time_left)%60
+	if time_left<=15:
+		red_time()
 	if seconds<0:
 		seconds = 0
 	time_label.text = "%02d:%02d"%[minutes,seconds]
@@ -150,6 +172,14 @@ func cleanup():
 		if is_instance_valid(shelf):
 			shelf.queue_free()
 	current_shelves.clear()
-
+	for light in current_lights:
+		if is_instance_valid(light):
+			light.queue_free()
+	current_lights.clear()
+@onready var canvas_modulate: CanvasModulate = $CanvasModulate
+@onready var main_music: AudioStreamPlayer = $MainMusic
+func red_time():
+	main_music.pitch_scale = 0.85
+	canvas_modulate.color = Color("2f0d09")
 			
 	

@@ -8,7 +8,6 @@ load_path = "res://.godot/imported/AttackFossil.png-33c7a190785b9ed83b432b8087eb
 [resource]
 script = ExtResource("1_sdxm0")
 modifier_for = "AttackSpeed"
-amount = 0.3
 texture = SubResource("CompressedTexture2D_drbvm")
 description = "Decreases attack cooldown time by:"
 increment = 0.2

@@ -4,6 +4,12 @@
 [ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="1_v4u2j"]
 [ext_resource type="Texture2D" uid="uid://lk4dvpfe1qng" path="res://Assests/UI/Paper_bag.png" id="3_miown"]
 [ext_resource type="Texture2D" uid="uid://bbhdb0fg0sftb" path="res://Assests/UI/Paper_bagFront.png" id="3_ox428"]
+[ext_resource type="AudioStream" uid="uid://bdtff80tqo24y" path="res://Assests/Sounds/pickup plink.wav" id="5_ox428"]
+[ext_resource type="AudioStream" uid="uid://dhf0ufg0sjqe7" path="res://Assests/Sounds/paper.wav" id="6_sxqmu"]
+[ext_resource type="AudioStream" uid="uid://dkmfyl8vxwjvx" path="res://Assests/Sounds/feeding time.wav" id="7_0hd04"]
+[ext_resource type="AudioStream" uid="uid://cxj83jd6jfphx" path="res://Assests/Sounds/Burp_BW.61629.wav" id="8_f8l32"]
+[ext_resource type="Texture2D" uid="uid://yl8h1hqddpuw" path="res://Assests/Velocorapter_Spritesheet/trex_front.png" id="8_nijd5"]
+[ext_resource type="Texture2D" uid="uid://d2mak3hduhncu" path="res://Assests/Velocorapter_Spritesheet/trex_back.png" id="9_f8l32"]
 
 [sub_resource type="Gradient" id="Gradient_iwekg"]
 interpolation_mode = 2
@@ -16,7 +22,24 @@ fill_from = Vector2(0.50427353, 1)
 fill_to = Vector2(0.54273504, 0)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_miown"]
-size = Vector2(1091, 330)
+size = Vector2(1091, 337)
+
+[sub_resource type="Gradient" id="Gradient_nijd5"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_f8l32"]
+gradient = SubResource("Gradient_nijd5")
+fill = 1
+fill_from = Vector2(0.47008547, 0.50427353)
+fill_to = Vector2(0.9188034, 0.30341882)
+
+[sub_resource type="Gradient" id="Gradient_1yn4t"]
+colors = PackedColorArray(0.4593684, 0.26585922, 0.0018404237, 1, 0.21230483, 0.21230483, 0.21230483, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sjooo"]
+gradient = SubResource("Gradient_1yn4t")
+fill_from = Vector2(0.6111111, 0)
+fill_to = Vector2(0.64102566, 1)
 
 [node name="FeedTrex" type="Node2D" unique_id=758417350]
 script = ExtResource("1_ouph2")
@@ -51,30 +74,12 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_ouph2")
 
-[node name="Label" type="Label" parent="Background" unique_id=2093238093]
-texture_filter = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -211.5
-offset_top = -33.5
-offset_right = 211.5
-offset_bottom = 33.5
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 0
-theme_override_fonts/font = ExtResource("1_v4u2j")
-theme_override_font_sizes/font_size = 64
-text = "FEEDING TIME"
-
 [node name="Area2D" type="Area2D" parent="." unique_id=1552544945]
 collision_layer = 4
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1649210860]
-position = Vector2(541, 582)
+position = Vector2(541, 804.5)
 shape = SubResource("RectangleShape2D_miown")
 
 [node name="Food_Needed" type="Label" parent="." unique_id=1241829495]
@@ -92,6 +97,74 @@ theme_override_fonts/font = ExtResource("1_v4u2j")
 theme_override_font_sizes/font_size = 40
 text = "FOOD NEEDED"
 autowrap_mode = 3
+
+[node name="Leftover" type="Label" parent="." unique_id=1065536160]
+unique_name_in_owner = true
+z_index = 6
+texture_filter = 1
+offset_left = 777.0
+offset_top = 21.0
+offset_right = 1070.0
+offset_bottom = 88.0
+size_flags_horizontal = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 15
+theme_override_fonts/font = ExtResource("1_v4u2j")
+theme_override_font_sizes/font_size = 40
+text = "Leftover"
+autowrap_mode = 3
+
+[node name="FoodEnter" type="AudioStreamPlayer2D" parent="." unique_id=639329594]
+stream = ExtResource("5_ox428")
+bus = &"Soundeffects"
+
+[node name="BagAudio" type="AudioStreamPlayer2D" parent="." unique_id=526908778]
+stream = ExtResource("6_sxqmu")
+bus = &"Soundeffects"
+
+[node name="Background audio" type="AudioStreamPlayer2D" parent="." unique_id=1797428262]
+stream = ExtResource("7_0hd04")
+autoplay = true
+
+[node name="Burp" type="AudioStreamPlayer2D" parent="." unique_id=697389392]
+stream = ExtResource("8_f8l32")
+pitch_scale = 0.95
+bus = &"Soundeffects"
+
+[node name="TREXFront" type="Sprite2D" parent="." unique_id=237747322]
+z_index = 3
+texture_filter = 1
+position = Vector2(550, 153)
+scale = Vector2(0.8584616, 0.8384615)
+texture = ExtResource("8_nijd5")
+
+[node name="TREXBack" type="Sprite2D" parent="." unique_id=652945567]
+light_mask = 2
+texture_filter = 1
+position = Vector2(550, 153)
+scale = Vector2(0.8584616, 0.8384615)
+texture = ExtResource("9_f8l32")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=416642721]
+position = Vector2(557, 323.24997)
+scale = Vector2(11.875, 14.960937)
+color = Color(0.74798054, 0.36272666, 0, 1)
+energy = 1.08
+range_item_cull_mask = 2
+texture = SubResource("GradientTexture2D_f8l32")
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=897771146]
+position = Vector2(541.00006, 388.00006)
+scale = Vector2(11.875, 25.0625)
+energy = 0.74
+blend_mode = 1
+texture = SubResource("GradientTexture2D_f8l32")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1539861551]
+z_index = -2
+offset_right = 1085.0
+offset_bottom = 747.0
+texture = SubResource("GradientTexture2D_sjooo")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

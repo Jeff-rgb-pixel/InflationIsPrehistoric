@@ -2,11 +2,13 @@
 
 [ext_resource type="Script" uid="uid://dfcxw71tj8xr4" path="res://Scripts/shopping_cart.gd" id="1_1ltmp"]
 [ext_resource type="Texture2D" uid="uid://b7x7nqfm5s22h" path="res://Assests/EmptyBasket.png" id="2_21chq"]
+[ext_resource type="AudioStream" uid="uid://dxbpd7dxw0a43" path="res://Assests/Sounds/chaching.wav" id="3_21chq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_uf5e7"]
 radius = 52.009613
 
 [node name="ShoppingCart" type="Node2D" unique_id=915903227]
+z_index = 2
 script = ExtResource("1_1ltmp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=226350969]
@@ -18,5 +20,8 @@ texture = ExtResource("2_21chq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1829159835]
 shape = SubResource("CircleShape2D_uf5e7")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=498017713]
+stream = ExtResource("3_21chq")
 
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

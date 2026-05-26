@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_hn0gy")
 modifier_for = "SPEED"
-amount = 50.0
 texture = ExtResource("2_bukdy")
 description = "Increases your base speed by:"
 increment = 30.0

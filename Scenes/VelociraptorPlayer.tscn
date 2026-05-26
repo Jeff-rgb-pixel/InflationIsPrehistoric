@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://blhhec7e5t3xg"]
 
 [ext_resource type="Script" uid="uid://de3umvyuxswke" path="res://Scripts/velociraptor_player.gd" id="1_you8l"]
-[ext_resource type="Resource" uid="uid://bequ7xr3m80a1" path="res://resources/BasePlayerStats.tres" id="2_yuocc"]
 [ext_resource type="SpriteFrames" uid="uid://6jl7vgw661xw" path="res://resources/SpriteFrames/Veloceraptor.tres" id="3_yuocc"]
 [ext_resource type="Texture2D" uid="uid://ci30n7jj1rtu8" path="res://Assests/UI/Groundparticles.png" id="4_3lcyd"]
+[ext_resource type="Material" uid="uid://rxbc7hfh7umq" path="res://resources/Particledirections/Particles_Right.tres" id="5_kgqs2"]
+[ext_resource type="AudioStream" uid="uid://btgk0vcwfh1d1" path="res://Assests/Sounds/footstep.wav" id="5_rd2fi"]
+[ext_resource type="AudioStream" uid="uid://iwwmiwmgkyab" path="res://Assests/Sounds/Chomp.mp3" id="6_rd2fi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r5yxr"]
 size = Vector2(17.525774, 19.587631)
@@ -23,27 +25,16 @@ fill_to = Vector2(0.10467447, 0.83760685)
 radius = 23.0
 height = 58.0
 
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kgqs2"]
-particle_flag_disable_z = true
-angle_min = -58.99999
-angle_max = 70.80001
-direction = Vector3(-12.19, -5.88, 0)
-spread = 6.943
-flatness = 0.429
-initial_velocity_max = 82.43
-gravity = Vector3(0, 98, 0)
-
 [node name="Valocaraptor" type="CharacterBody2D" unique_id=750932822]
 z_index = 1
 collision_mask = 3
 script = ExtResource("1_you8l")
-player_stats = ExtResource("2_yuocc")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1663504550]
 texture_filter = 1
 sprite_frames = ExtResource("3_yuocc")
-animation = &"DASH"
-frame_progress = 0.6278637
+animation = &"ATTACK"
+frame_progress = 0.2271722
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=518934589]
 position = Vector2(0.9999999, 11.000001)
@@ -67,12 +58,21 @@ rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_yuocc")
 
 [node name="GroundParticles" type="GPUParticles2D" parent="." unique_id=893942962]
-visible = false
 texture_filter = 1
 position = Vector2(-5, 23)
 amount = 5
 texture = ExtResource("4_3lcyd")
 lifetime = 0.71
-process_material = SubResource("ParticleProcessMaterial_kgqs2")
+process_material = ExtResource("5_kgqs2")
+
+[node name="DinoNoises" type="AudioStreamPlayer2D" parent="." unique_id=586106191]
+stream = ExtResource("5_rd2fi")
+volume_db = 7.392
+bus = &"Soundeffects"
+
+[node name="DinoNoises2" type="AudioStreamPlayer2D" parent="." unique_id=1220889430]
+stream = ExtResource("6_rd2fi")
+volume_db = 7.392
+bus = &"Soundeffects"
 
 [connection signal="body_entered" from="BITE" to="." method="_on_bite_body_entered"]

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="AllFoods" format=3 uid="uid://dfwvwrkc0xdea"]
+
+[ext_resource type="Script" uid="uid://55re3y5txln1" path="res://FoodItem.gd" id="1_cemgn"]
+[ext_resource type="Resource" uid="uid://cj2wv2r701mb5" path="res://resources/Apple.tres" id="2_ny2u6"]
+[ext_resource type="Resource" uid="uid://cac76ipyqllde" path="res://resources/DinoCola2.tres" id="3_wate3"]
+[ext_resource type="Resource" uid="uid://dp35jebyx0orb" path="res://resources/DinoCola.tres" id="4_em87g"]
+[ext_resource type="Resource" uid="uid://bvs4jtxp38ra3" path="res://resources/Meat.tres" id="5_e541i"]
+[ext_resource type="Resource" uid="uid://brumv1ip7jfsi" path="res://resources/Orange.tres" id="6_hqev7"]
+[ext_resource type="Script" uid="uid://c3ptj7iqlcj4c" path="res://Scripts/AllFoods.gd" id="7_0m1pa"]
+
+[resource]
+script = ExtResource("7_0m1pa")
+Foods = Array[ExtResource("1_cemgn")]([ExtResource("2_ny2u6"), ExtResource("3_wate3"), ExtResource("4_em87g"), ExtResource("5_e541i"), ExtResource("6_hqev7")])
+metadata/_custom_type_script = "uid://c3ptj7iqlcj4c"

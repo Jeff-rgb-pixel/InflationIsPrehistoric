@@ -6,6 +6,9 @@ class_name FossilInfo
 @export var description: String
 @export var level:int = 0
 @export var increment:float
+@export var food : food_item
 
 func get_amount() -> float:
-	return amount + (increment * level)
+	if level == 0:
+		return 0
+	return amount + snapped((increment * level),0.01)

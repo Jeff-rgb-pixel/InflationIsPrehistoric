@@ -4,6 +4,8 @@
 [ext_resource type="FontFile" uid="uid://cose4pjax00nh" path="res://Assests/Fonts/8-bitanco.ttf" id="2_038er"]
 [ext_resource type="Texture2D" uid="uid://dqj57blqf3iom" path="res://Assests/Shelf1.png" id="2_hcx7o"]
 [ext_resource type="Shader" uid="uid://di2q3nuabhx4t" path="res://Scenes/shelf.gdshader" id="2_tjcsw"]
+[ext_resource type="Texture2D" uid="uid://bpyg2dw01attl" path="res://Assests/Fossils/FossilPodiumBase.png" id="5_m1pxc"]
+[ext_resource type="Texture2D" uid="uid://m1n55f744f1t" path="res://Assests/Foods/DinoCola2.png" id="6_jwgen"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_038er"]
 shader = ExtResource("2_tjcsw")
@@ -114,5 +116,19 @@ position = Vector2(45, 61)
 position = Vector2(88, 61)
 
 [node name="Food" type="Sprite2D" parent="GetPlayer/Spawns/Spawnpoint9" unique_id=1448685063]
+
+[node name="ShelfDisplay" type="Sprite2D" parent="." unique_id=1871852446]
+visible = false
+z_index = 1
+texture_filter = 1
+position = Vector2(0, -81.29999)
+scale = Vector2(0.7, 0.7718749)
+texture = ExtResource("5_m1pxc")
+
+[node name="FoodDisplay" type="Sprite2D" parent="ShelfDisplay" unique_id=1946666524]
+texture_filter = 1
+position = Vector2(0, -1.4285713)
+scale = Vector2(2, 2)
+texture = ExtResource("6_jwgen")
 
 [connection signal="body_entered" from="GetPlayer" to="." method="_on_get_player_body_entered"]

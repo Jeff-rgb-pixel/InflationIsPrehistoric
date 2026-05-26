@@ -1,6 +1,6 @@
 extends Control
 @onready var amount: Label = %Amount
-@export var player_stats : VelocorapterStats
+@onready var player_stats :VelocorapterStats = load("res://resources/BasePlayerStats.tres")
 @onready var food_amount: Label = %FoodAmount
 @onready var dash_progress: TextureProgressBar = %DashProgress
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -8,21 +8,24 @@ extends Control
 @onready var fossils_container: HBoxContainer = $VBoxContainer/Fossils/FossilsContainer
 signal SprintRefresh
 signal AttackRefresh
+var offset = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	for fossil in Global.FOSSILS:
 		var new_fossil = Sprite2D.new()
+		new_fossil.position.x += offset
+		offset += 35
 		fossils_container.add_child(new_fossil)
 		new_fossil.texture = fossil.texture
 		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("Dash"):
-		reset_dash(player_stats.DASH_REFRESH)
+		reset_dash(Global.PLAYER_DASH_REFRESH)
 	if Input.is_action_just_pressed("click"):
-		reset_attack(player_stats.ATTACK_REFRESH)
+		reset_attack(Global.PLAYER_ATTACK_REFRESH)
 	amount.text = "$" + str(Global.PLAYER_MONEY)
 	food_amount.text = str(Global.PLAYER_FOOD)
 #refresh the dash

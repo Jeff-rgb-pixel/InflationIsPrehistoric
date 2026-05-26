@@ -4,6 +4,8 @@
 [ext_resource type="SpriteFrames" uid="uid://6jl7vgw661xw" path="res://resources/SpriteFrames/Veloceraptor.tres" id="1_uge83"]
 [ext_resource type="Texture2D" uid="uid://bciowhu0omv3e" path="res://Assests/Money.png" id="3_dseqr"]
 [ext_resource type="Texture2D" uid="uid://kjwpgamw48mx" path="res://Assests/UI/bloodparticles.png" id="4_x8ide"]
+[ext_resource type="AudioStream" uid="uid://d1k4wesau00tf" path="res://Assests/Sounds/kill dino.wav" id="5_dnqcg"]
+[ext_resource type="AudioStream" uid="uid://dxbpd7dxw0a43" path="res://Assests/Sounds/chaching.wav" id="6_qtpct"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_i7fgf"]
 radius = 11.0
@@ -67,5 +69,13 @@ texture_filter = 1
 emitting = false
 texture = ExtResource("4_x8ide")
 process_material = SubResource("ParticleProcessMaterial_q7qgd")
+
+[node name="DINONOISES" type="AudioStreamPlayer2D" parent="." unique_id=1068623053]
+stream = ExtResource("5_dnqcg")
+bus = &"Soundeffects"
+
+[node name="Money" type="AudioStreamPlayer2D" parent="." unique_id=1239821176]
+stream = ExtResource("6_qtpct")
+bus = &"Soundeffects"
 
 [connection signal="body_entered" from="MoneyDrop/MoneyArea" to="." method="_on_money_area_body_entered"]

@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_mi3mk")
 modifier_for = "Cooldown"
-amount = 0.5
 texture = ExtResource("2_h3hot")
 description = "Reduces the cooldown time for dash by:"
 increment = 0.3

@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bjaif2jtm4kj1"]
+
+[sub_resource type="Gradient" id="Gradient_iav5y"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_veqsg"]
+gradient = SubResource("Gradient_iav5y")
+fill = 1
+fill_from = Vector2(0.51282054, 0.47435898)
+fill_to = Vector2(0.8504273, 0.1965812)
+
+[node name="Light" type="Node2D" unique_id=396981726]
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1132778755]
+position = Vector2(1.5000114, 3.4999943)
+scale = Vector2(6.4218755, 2.796875)
+color = Color(1.0820265, 1.0789394, 1.0759622, 1)
+energy = 0.5
+texture = SubResource("GradientTexture2D_veqsg")

@@ -3,15 +3,20 @@ extends CharacterBody2D
 @onready var money_drop: Sprite2D = $MoneyDrop
 @export var money_held : float
 @onready var blood_particles: GPUParticles2D = $BloodParticles
+@onready var dinonoises: AudioStreamPlayer2D = $DINONOISES
+@onready var money: AudioStreamPlayer2D = $Money
+
 
 var SPEED = 100
 enum State {IDLE,WALKING,ATTACKING}
+var curState
 var movement_direction = ["","LEFT","RIGHT","UP","DOWN"]
 var current_movement = ""
 @onready var directions:Array[RayCast2D] = [$Directions/UP,$Directions/DOWN,$Directions/RIGHT,$Directions/LEFT]
 var current_state : State = State.IDLE
 const timer_max = 6.0
 var cooldown = false
+var pickup = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	randomize()
@@ -27,20 +32,29 @@ func _physics_process(delta: float) -> void:
 		animated_sprite_2d.flip_h = true
 		velocity.x = -SPEED
 		velocity.y = 0
+		current_state = State.WALKING
 	elif current_movement == "RIGHT":
 		animated_sprite_2d.flip_h = false
 		velocity.x = SPEED
 		velocity.y = 0
+		current_state = State.WALKING
 	elif current_movement == "UP":
 		velocity.y = -SPEED
 		velocity.x = 0
+		current_state = State.WALKING
 	elif current_movement == "DOWN":
 		velocity.y = SPEED
 		velocity.x = 0
+		current_state = State.WALKING
 			
 	move_and_slide()
 	
-	
+func handle_animation(delta):
+	match curState:
+		State.IDLE:
+			animated_sprite_2d.play("IDLE")
+		State.WALKING:
+			animated_sprite_2d.play("WALK")
 func handle_movement():
 	if cooldown:
 		return
@@ -71,6 +85,8 @@ func about_to_collide() -> bool:
 				return false
 	return true
 func die():
+	dinonoises.play()
+	set_collision_layer_value(2,false)
 	set_physics_process(false)
 	money_drop.visible = true
 	blood_particles.emitting = true
@@ -87,6 +103,10 @@ func NPC():
 
 
 func _on_money_area_body_entered(body: Node2D) -> void:
-	if body.has_method("player"):
+	if body.has_method("player")and !pickup:
+		pickup = true
+		money.play()
 		Global.PLAYER_MONEY+=money_held
-	self.queue_free()
+		while dinonoises.playing or money.playing:
+			await get_tree().create_timer(0.1).timeout
+		self.queue_free()
